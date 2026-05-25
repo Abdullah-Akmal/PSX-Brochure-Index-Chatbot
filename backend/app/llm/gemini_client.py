@@ -1,10 +1,18 @@
 import os
 import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 from google.genai import Client
 
-load_dotenv(dotenv_path=".env")
+
+# Absolute path to project root .env
+BASE_DIR = Path(__file__).resolve().parents[3]
+
+ENV_PATH = BASE_DIR / ".env"
+
+load_dotenv(dotenv_path=ENV_PATH)
+
 
 client = Client(
     api_key=os.getenv("GEMINI_API_KEY")
@@ -18,7 +26,7 @@ def ask_gemini(prompt, retries=3):
         try:
 
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash",
                 contents=prompt
             )
 
@@ -38,5 +46,5 @@ def ask_gemini(prompt, retries=3):
 
                 return (
                     "The AI service is currently overloaded. "
-                    "Please try again in a few moments."
+                    "Please try again later."
                 )
